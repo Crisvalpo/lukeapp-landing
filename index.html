@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LukeAPP — Ideas que se vuelven software funcionando</title>
+<meta name="description" content="Plataforma de software industrial, automatización con IA, prototipos en terreno y juegos multijugador. Hecho en Chile.">
+<style>
+  :root{
+    --bg:#0b1326;--bg2:#101a33;--card:#152242;--card-h:#1c2d54;
+    --tx:#e6f0ff;--tx2:#94a3b8;--ac:#38bdf8;--ac2:#37d0a0;--line:#1e2d52;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--tx);font-family:var(--font);line-height:1.6;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(11,19,38,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;color:var(--tx)}
+  .logo span{color:var(--ac)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{color:var(--tx2);font-size:.95rem;font-weight:500;transition:color .2s}
+  nav a:hover{color:var(--tx)}
+
+  .hero{padding:110px 0 80px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(56,189,248,.12) 0%,transparent 70%)}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--ac);background:linear-gradient(135deg,#38bdf8,#37d0a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--tx2);max-width:720px;margin:0 auto 36px}
+  .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-weight:600;font-size:1rem;transition:all .2s}
+  .btn-p{background:var(--ac);color:var(--bg);box-shadow:0 4px 20px rgba(56,189,248,.3)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(56,189,248,.4)}
+  .btn-s{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+  .btn-s:hover{background:var(--card-h)}
+
+  section{padding:90px 0;border-bottom:1px solid var(--line)}
+  .kicker{text-transform:uppercase;font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--ac);margin-bottom:10px;display:block}
+  h2{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
+  p.lead{color:var(--tx2);font-size:1.1rem;max-width:680px;margin-bottom:44px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;transition:all .25s;position:relative}
+  .card:hover{transform:translateY(-4px);border-color:var(--ac)}
+  .card .ico{font-size:1.9rem;margin-bottom:14px}
+  .card h3{font-size:1.12rem;margin-bottom:8px}
+  .card p{color:var(--tx2);font-size:.94rem;flex:1}
+  .card .go{margin-top:16px;color:var(--ac);font-weight:600;font-size:.9rem}
+  .tag{display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:99px;margin:12px 6px 0 0;border:1px solid var(--line);color:var(--tx2)}
+  .live{color:var(--ac2);border-color:rgba(55,208,160,.4)}
+
+  .alt{background:var(--bg2)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:st}
+  .step{padding:22px;border-left:2px solid var(--ac);background:var(--card);border-radius:0 12px 12px 0}
+  .step::before{counter-increment:st;content:"0" counter(st);color:var(--ac);font-weight:800;font-size:.85rem}
+  .step h3{margin:6px 0 6px;font-size:1.02rem}
+  .step p{color:var(--tx2);font-size:.9rem}
+
+  footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;color:var(--tx2);font-size:.9rem}
+  footer a{color:var(--ac)}
+  @media(max-width:640px){nav ul{display:none}.hero{padding:80px 0 60px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><nav>
+    <div class="logo">Luke<span>APP</span></div>
+    <ul>
+      <li><a href="#empresas">Empresas</a></li>
+      <li><a href="#juegos">Juegos</a></li>
+      <li><a href="#bots">Bots IA</a></li>
+      <li><a href="#ia">Aprendizaje</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav></div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Ideas que se vuelven <em>software funcionando</em></h1>
+    <p>Mockups funcionales para empresas, sistemas de levantamiento en terreno, bots de WhatsApp con inteligencia artificial y juegos para compartir en familia. Todo operando 24/7 en producción real.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#empresas">Ver proyectos</a>
+      <a class="btn btn-s" href="#contacto">Conversemos</a>
+    </div>
+  </div>
+</div>
+
+<section id="empresas">
+  <div class="wrap">
+    <span class="kicker">Para empresas</span>
+    <h2>Mockups funcionales, no promesas</h2>
+    <p class="lead">Prototipos que se usan en terreno desde el primer día: especificaciones de diseño, trazabilidad industrial, inventarios, control de maquinaria. Software real con datos reales.</p>
+    <div class="grid">
+      <a class="card" href="https://levantamiento.lukeapp.cl" target="_blank" rel="noopener">
+        <div class="ico">📱</div>
+        <h3>PipEI — Levantamiento en Terreno</h3>
+        <p>Aplicación de levantamiento offline-first para decisiones de diseño e ingeniería en obra. Sincronización automática con Supabase en Oracle Cloud, grabación de voz y transcripción por IA.</p>
+        <div><span class="tag live">● En producción</span><span class="tag">PWA Offline</span><span class="tag">Oracle Cloud</span></div>
+        <div class="go">levantamiento.lukeapp.cl →</div>
+      </a>
+      <a class="card" href="https://andina.lukeapp.cl" target="_blank" rel="noopener">
+        <div class="ico">⛏️</div>
+        <h3>Dashboard Piping — Proyecto Andina</h3>
+        <p>Trazabilidad integral de piping para faena minera: visor BIM 3D interactivo, avance de spools, válvulas y soportes, reportes en tiempo real conectados a terreno.</p>
+        <div><span class="tag live">● En producción</span><span class="tag">BIM 3D</span><span class="tag">AppSheet</span></div>
+        <div class="go">andina.lukeapp.cl →</div>
+      </a>
+      <div class="card">
+        <div class="ico">🚜</div>
+        <h3>LukeEquipos — Control de Maquinaria</h3>
+        <p>Control de equipos, personal y turnos en faena, operado por WhatsApp: los operadores reportan por mensaje de voz y el sistema registra todo automáticamente.</p>
+        <div><span class="tag live">● En producción</span><span class="tag">WhatsApp</span><span class="tag">Gemini</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="juegos" class="alt">
+  <div class="wrap">
+    <span class="kicker">Para la familia</span>
+    <h2>Juegos que juntan a la gente</h2>
+    <p class="lead">Experiencias multijugador en tiempo real: cada persona con su celular, todos mirando la misma pantalla grande.</p>
+    <div class="grid">
+      <a class="card" href="https://quiz.lukeapp.cl" target="_blank" rel="noopener">
+        <div class="ico">🎯</div>
+        <h3>LukeQuiz</h3>
+        <p>Trivia en tiempo real estilo Kahoot: crea tu quiz (o pídeselo a la IA), proyecta el pin y que empiece la competencia. Puntajes por velocidad, música y confeti.</p>
+        <div><span class="tag live">● Jugar ahora</span><span class="tag">Multijugador</span><span class="tag">IA</span></div>
+        <div class="go">quiz.lukeapp.cl →</div>
+      </a>
+      <a class="card" href="https://ruleta.lukeapp.cl" target="_blank" rel="noopener">
+        <div class="ico">🎰</div>
+        <h3>Ruleta Animalitos</h3>
+        <p>Sistema de ruleta multi-pantalla para fiestas y eventos: modo individual desde tu celular, sorteos grupales con boletos y premios especiales por hora.</p>
+        <div><span class="tag live">● Jugar ahora</span><span class="tag">Multi-pantalla</span><span class="tag">Tickets PDF</span></div>
+        <div class="go">ruleta.lukeapp.cl →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="bots">
+  <div class="wrap">
+    <span class="kicker">Bots con IA</span>
+    <h2>Asistentes de WhatsApp que entienden voz, fotos y ubicación</h2>
+    <p class="lead">Arquitectura propia probada en producción: puente WhatsApp + Gemini. Los usuarios hablan como siempre; el bot entiende, confirma y registra.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">🤖</div>
+        <h3>jAIme — Maquinaria</h3>
+        <p>Recibe reportes de operadores por audio, entiende jerga de faena, registra turnos y consumos, y responde con voz natural. Auto-registro de usuarios nuevos.</p>
+        <div><span class="tag live">● Operando</span><span class="tag">Voz ↔ Voz</span></div>
+      </div>
+      <div class="card">
+        <div class="ico">👷</div>
+        <h3>Andi — Piping Andina</h3>
+        <p>Registra avances de spools, válvulas y soportes contra la base del proyecto. Confirma antes de escribir, envía isométricos en PDF y fotos de terreno a pedido.</p>
+        <div><span class="tag live">● Operando</span><span class="tag">Confirmación previa</span></div>
+      </div>
+      <div class="card">
+        <div class="ico">🧰</div>
+        <h3>Herramientas que se crean solas</h3>
+        <p>Los bots aprenden el mapa de datos del proyecto y la IA se escribe sus propias consultas cuando un supervisor pregunta algo nuevo. El sistema crece con el uso.</p>
+        <div><span class="tag">Function calling</span><span class="tag">Auto-generado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ia" class="alt">
+  <div class="wrap">
+    <span class="kicker">Aprendizaje con IA</span>
+    <h2>Cómo se construye todo esto</h2>
+    <p class="lead">Desarrollo asistido por inteligencia artificial de punta a punta, sobre infraestructura propia y autoalojada.</p>
+    <div class="steps">
+      <div class="step"><h3>Idea → Prototipo en días</h3><p>Diseño y desarrollo acelerado con IA: de la conversación al mockup funcional que se puede tocar y probar.</p></div>
+      <div class="step"><h3>Infraestructura propia 24/7</h3><p>Servidor Oracle Cloud (Sa-Santiago-1) con 12GB RAM, Supabase self-hosted, n8n para automatizaciones y túneles Cloudflare. Datos bajo control propio.</p></div>
+      <div class="step"><h3>Push-to-Deploy</h3><p>Cada mejora llega sola a producción: push a GitHub y el servidor construye y publica automáticamente.</p></div>
+      <div class="step"><h3>Iteración con usuarios reales</h3><p>Los proyectos evolucionan con feedback de terreno: lo que se usa se mejora, lo que no, se aprende y se descarta.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <p><strong>¿Tienes una idea o un proceso que digitalizar?</strong></p>
+    <p style="margin:8px 0 18px">Escríbeme a <a href="mailto:cristianluke@gmail.com">cristianluke@gmail.com</a> · <a href="https://github.com/Crisvalpo" target="_blank" rel="noopener">github.com/Crisvalpo</a></p>
+    <p>© 2026 LukeAPP — Hecho en Valparaíso, Chile 🇨🇱</p>
+  </div>
+</footer>
+
+</body>
+</html>
